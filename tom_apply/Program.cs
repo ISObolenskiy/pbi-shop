@@ -2,7 +2,7 @@ using Microsoft.AnalysisServices.Tabular;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-const int port = 58678;
+int port = args.Length > 1 ? int.Parse(args[1]) : 58678;
 string mode = args.Length > 0 ? args[0] : "explore";
 
 var server = new Server();
@@ -121,6 +121,7 @@ else if (mode == "apply")
             "  CAST(oi.order_id AS SIGNED) + " + idOffset + " AS order_id, " +
             "  CAST(p.ext_id AS CHAR) AS product_id, " +
             "  oi.sku, " +
+            "  NULL AS asin, " +
             "  oi.qty, " +
             "  oi.unit_price, " +
             "  oi.price, " +
