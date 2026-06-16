@@ -1,0 +1,12 @@
+# Power BI binary files (large, regenerated from source)
+*.pbix
+Shop_extracted/
+
+# .NET build artifacts
+tom_apply/bin/
+tom_apply/obj/
+
+# Temporary files
+*.tmp
+*.bak
+check_db.py
