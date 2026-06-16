@@ -171,6 +171,17 @@ else if (mode == "apply")
             "  r.reason_id, " +
             "  r.refund_date, " +
             "  r.refund_sum, " +
+            "  r.refund_reason, " +
+            "  r.created_at, " +
+            "  r.updated_at, " +
+            "  r.`check`, " +
+            "  r.refund_type, " +
+            "  r.invoice_status, " +
+            "  r.created_by, " +
+            "  r.updated_by, " +
+            "  r.product_id, " +
+            "  r.platform_disposition, " +
+            "  r.platform_status, " +
             "  o.order_num AS order_num, " +
             "  'woocommerce' AS platform " +
             "FROM orders_refunds r " +
