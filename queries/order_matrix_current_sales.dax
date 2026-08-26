@@ -1,0 +1,28 @@
+EVALUATE
+TOPN(
+    100,
+    CALCULATETABLE(
+        SUMMARIZECOLUMNS(
+            'bh orders_items'[Order_num],
+            'bh orders_items'[product_id],
+            FILTER(VALUES('bh orders_items'[item_type]), 'bh orders_items'[item_type] <> "from_set"),
+            FILTER(VALUES('bh order_status'[status_description]), 'bh order_status'[status_description] <> "status 8"),
+            "min_item_type", MIN('bh orders_items'[item_type]),
+            "qty", [Кол-во],
+            "revenue", [Выручка],
+            "shipping", [Shipping cost],
+            "cost_sum", SUM('bh orders_items'[Итоговая себстоимость]),
+            "carton", [Затраты на картон],
+            "delivery", [Доставка],
+            "vat", [НДС_],
+            "profit", [Прибыль],
+            "margin", [Марженальность],
+            "processing_fee", [Комиссия за оформление],
+            "prep_qty_fee", SUM('bh orders_items'[prep_qty_fee])
+        ),
+        TREATAS({2026}, 'Календарь'[Год]),
+        TREATAS({"Май 2026"}, 'Календарь'[Месяц/Год])
+    ),
+    [revenue],
+    DESC
+)

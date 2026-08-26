@@ -1,0 +1,37 @@
+EVALUATE
+VAR OrdersWithMultipleSets =
+    FILTER(
+        ADDCOLUMNS(
+            VALUES('bh orders_items'[order_id]),
+            "set_rows",
+                CALCULATE(
+                    COUNTROWS('bh orders_items'),
+                    'bh orders_items'[item_type] = "set"
+                )
+        ),
+        [set_rows] > 1
+    )
+VAR CheckedOrders =
+    ADDCOLUMNS(
+        OrdersWithMultipleSets,
+        "set_cost",
+            CALCULATE(
+                SUM('bh orders_items'[Итоговая себстоимость]),
+                'bh orders_items'[item_type] = "set"
+            ),
+        "component_cost",
+            CALCULATE(
+                SUM('bh orders_items'[Актуальная себестоимость]),
+                'bh orders_items'[item_type] = "from_set"
+            )
+    )
+RETURN
+TOPN(
+    100,
+    FILTER(
+        CheckedOrders,
+        ABS(COALESCE([set_cost], 0) - COALESCE([component_cost], 0)) > 0.01
+    ),
+    ABS(COALESCE([set_cost], 0) - COALESCE([component_cost], 0)),
+    DESC
+)

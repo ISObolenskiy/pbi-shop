@@ -1,0 +1,41 @@
+EVALUATE
+CALCULATETABLE(
+    SELECTCOLUMNS(
+        'bh orders_items',
+        "order_id", 'bh orders_items'[order_id],
+        "order_num", 'bh orders_items'[Order_num],
+        "product_id", 'bh orders_items'[product_id],
+        "p_id", 'bh orders_items'[p_id],
+        "sku", 'bh orders_items'[sku],
+        "item_type", 'bh orders_items'[item_type],
+        "qty", 'bh orders_items'[qty],
+        "item_price", 'bh orders_items'[item_price],
+        "check_prod_id", 'bh orders_items'[Check_prod_id],
+        "actual_cost", 'bh orders_items'[Актуальная себестоимость],
+        "set_cost", 'bh orders_items'[Финальная себестоимость (для сетов)],
+        "final_cost", 'bh orders_items'[Итоговая себстоимость],
+        "shipping", 'bh orders_items'[Shipping cost],
+        "prep_qty_fee", 'bh orders_items'[prep_qty_fee],
+        "set_products", 'bh orders_items'[Продукты в сете],
+        "same_sets", 'bh orders_items'[Сетов в заказе],
+        "different_sets", 'bh orders_items'[Сетов в заказе разных]
+    ),
+    'bh orders_items'[order_id] = 5194623
+)
+ORDER BY [item_type], [product_id]
+
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'bh orders_items'[Order_num],
+        'bh orders_items'[product_id],
+        'bh orders_items'[item_type],
+        "qty", [Кол-во],
+        "revenue", [Выручка],
+        "shipping", [Shipping cost],
+        "cost", [Себестоиомсть],
+        "prep_service", [Преп сервис за единицу товара]
+    ),
+    'bh orders_items'[order_id] = 5194623
+)
+ORDER BY 'bh orders_items'[product_id], 'bh orders_items'[item_type]

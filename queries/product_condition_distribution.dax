@@ -1,0 +1,9 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'bh products'[Состояние товара (по Condition)],
+    "Товаров", COUNTROWS('bh products'),
+    "Позиций заказов", COUNTROWS('bh orders_items'),
+    "Количество", SUM('bh orders_items'[qty]),
+    "Выручка", [Выручка]
+)
+ORDER BY 'bh products'[Состояние товара (по Condition)]

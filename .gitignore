@@ -1,6 +1,7 @@
 # Power BI binary files (large, regenerated from source)
 *.pbix
 Shop_extracted/
+pbix_temp/
 
 # .NET build artifacts
 tom_apply/bin/
@@ -10,3 +11,10 @@ tom_apply/obj/
 *.tmp
 *.bak
 check_db.py
+
+# Local exports and diagnostic data
+outputs/
+orders.csv
+ysell_empty_sku_june_2026.csv
+ysell_empty_sku_june_2026.xlsx
+queries/*.txt

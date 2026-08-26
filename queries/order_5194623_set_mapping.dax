@@ -1,0 +1,10 @@
+EVALUATE
+FILTER(
+    SELECTCOLUMNS(
+        'Сеты',
+        "set_ext_id", 'Сеты'[set_ext_id],
+        "component_product_id", 'Сеты'[product_id]
+    ),
+    [set_ext_id] IN { "71700", "6201" }
+)
+ORDER BY [set_ext_id], [component_product_id]

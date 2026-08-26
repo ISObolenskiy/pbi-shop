@@ -1,0 +1,11 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'bh orders_items'[product_id],
+        'bh products'[Aquade],
+        "qty", SUM('bh orders_items'[qty])
+    ),
+    'bh orders_items'[order_id] = 5194623,
+    'bh orders_items'[item_type] <> "from_set"
+)
+ORDER BY 'bh orders_items'[product_id]

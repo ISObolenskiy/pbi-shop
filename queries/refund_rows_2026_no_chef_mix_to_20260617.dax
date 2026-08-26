@@ -1,0 +1,25 @@
+EVALUATE
+CALCULATETABLE(
+    SELECTCOLUMNS(
+        'bh orders_refunds',
+        "id", 'bh orders_refunds'[id],
+        "order_num", 'bh orders_refunds'[bh.orders.order_num],
+        "product_ext_id", 'bh orders_refunds'[product_ext_id],
+        "qty", 'bh orders_refunds'[qty],
+        "refund_sum", 'bh orders_refunds'[refund_sum],
+        "refund_date", 'bh orders_refunds'[refund_date],
+        "order_date", 'bh orders_refunds'[Столбец 2],
+        "item_type", 'bh orders_refunds'[Item_type],
+        "return_prep_qty_fee", 'bh orders_refunds'[return_prep_qty_fee]
+    ),
+    FILTER(
+        ALL('Календарь'[Date]),
+        YEAR('Календарь'[Date]) = 2026
+            && 'Календарь'[Date] <= DATE(2026, 6, 17)
+    ),
+    FILTER(
+        ALL('bh product_manufacturer'[Партнёрский продукт]),
+        'bh product_manufacturer'[Партнёрский продукт] <> "Chef-Mix"
+    )
+)
+ORDER BY [id]

@@ -1,0 +1,11 @@
+EVALUATE
+FILTER(
+    SELECTCOLUMNS(
+        'Products_tags',
+        "product_id", 'Products_tags'[product_id],
+        "tag_id", 'Products_tags'[tag_id],
+        "name", 'Products_tags'[name]
+    ),
+    [product_id] IN { 4494, 23609 }
+)
+ORDER BY [product_id], [name]

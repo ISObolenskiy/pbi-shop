@@ -1,0 +1,30 @@
+EVALUATE
+TOPN(
+    100,
+    SUMMARIZECOLUMNS(
+        'bh orders_items'[Order_num],
+        FILTER(VALUES('bh orders_items'[item_type]), 'bh orders_items'[item_type] <> "from_set"),
+        FILTER(VALUES('bh order_status'[status_description]), 'bh order_status'[status_description] <> "status 8"),
+        FILTER(ALL('bh orders'[payment_date]), 'bh orders'[payment_date] >= DATE(2026, 5, 1) && 'bh orders'[payment_date] < DATE(2026, 6, 1)),
+        "min_item_type", MIN('bh orders_items'[item_type]),
+        "qty", [Кол-во],
+        "revenue", [Выручка],
+        "shipping", [Shipping cost],
+        "cost_sum", SUM('bh orders_items'[Итоговая себстоимость]),
+        "refund_qty", SUM('bh orders_refunds'[qty]),
+        "refund_pct", [% возвратов],
+        "refund_amount", [Возвраты],
+        "return_shipping", [Доставка возврата],
+        "carton", [Затраты на картон],
+        "delivery", [Доставка],
+        "vat", [НДС_],
+        "profit", [Прибыль],
+        "margin", [Марженальность],
+        "processing_fee", [Комиссия за оформление],
+        "prep_qty_fee", SUM('bh orders_items'[prep_qty_fee]),
+        "return_processing_fee", [Комиссия за возврат],
+        "return_prep_qty_fee", SUM('bh orders_refunds'[return_prep_qty_fee])
+    ),
+    [revenue],
+    DESC
+)

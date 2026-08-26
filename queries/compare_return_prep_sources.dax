@@ -1,0 +1,20 @@
+EVALUATE
+TOPN(
+    100,
+    FILTER(
+        SUMMARIZECOLUMNS(
+            'bh orders_items'[Order_num],
+            FILTER(VALUES('bh orders_items'[item_type]), 'bh orders_items'[item_type] <> "from_set"),
+            FILTER(ALL('bh orders'[payment_date]), 'bh orders'[payment_date] >= DATE(2026, 5, 1) && 'bh orders'[payment_date] < DATE(2026, 6, 1)),
+            "old_return_prep", SUM('bh orders_refunds'[return_prep_qty_fee]),
+            "items_refund_qty", SUM('bh orders_items'[Возвраты кол-во]),
+            "items_refund_all", SUM('bh orders_items'[Кол-во возвратов Все]),
+            "new_return_prep_measure", [Преп сервис за возврат единицы товара]
+        ),
+        NOT ISBLANK([old_return_prep])
+            || NOT ISBLANK([items_refund_qty])
+            || NOT ISBLANK([items_refund_all])
+    ),
+    [old_return_prep],
+    DESC
+)

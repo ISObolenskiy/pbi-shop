@@ -1,0 +1,7 @@
+EVALUATE
+ROW(
+    "refund_qty", SUM('bh orders_refunds'[qty]),
+    "refund_sum", SUM('bh orders_refunds'[refund_sum]),
+    "refund_calc", SUM('bh orders_refunds'[Возвраты]),
+    "return_shipping", SUM('bh orders_refunds'[Доставка за ворзврат])
+)

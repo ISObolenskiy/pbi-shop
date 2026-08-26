@@ -1,0 +1,52 @@
+EVALUATE
+VAR DeRows =
+    SELECTCOLUMNS(
+        FILTER('orders_services DE', 'orders_services DE'[Order_num] = "o-1-5194623"),
+        "source", "DE",
+        "service_row_id", 'orders_services DE'[id],
+        "prep_order_id", 'orders_services DE'[order_id],
+        "type", 'orders_services DE'[type],
+        "service_id", 'orders_services DE'[service_id],
+        "qty", 'orders_services DE'[qty],
+        "price", 'orders_services DE'[price],
+        "activity_date", 'orders_services DE'[activity_date]
+    )
+VAR PlRows =
+    SELECTCOLUMNS(
+        FILTER('orders_services PL', 'orders_services PL'[Order_num] = "o-1-5194623"),
+        "source", "PL",
+        "service_row_id", 'orders_services PL'[id],
+        "prep_order_id", 'orders_services PL'[order_id],
+        "type", 'orders_services PL'[type],
+        "service_id", 'orders_services PL'[service_id],
+        "qty", 'orders_services PL'[qty],
+        "price", 'orders_services PL'[price],
+        "activity_date", 'orders_services PL'[activity_date]
+    )
+VAR LahnsteinRows =
+    SELECTCOLUMNS(
+        FILTER('orders_services DE Lahnstein', 'orders_services DE Lahnstein'[Order_num] = "o-1-5194623"),
+        "source", "Lahnstein",
+        "service_row_id", 'orders_services DE Lahnstein'[id],
+        "prep_order_id", 'orders_services DE Lahnstein'[order_id],
+        "type", 'orders_services DE Lahnstein'[type],
+        "service_id", 'orders_services DE Lahnstein'[service_id],
+        "qty", 'orders_services DE Lahnstein'[qty],
+        "price", 'orders_services DE Lahnstein'[price],
+        "activity_date", 'orders_services DE Lahnstein'[activity_date]
+    )
+VAR KodersdorfRows =
+    SELECTCOLUMNS(
+        FILTER('kodersdorf prep_orders_services', 'kodersdorf prep_orders_services'[Order_num] = "o-1-5194623"),
+        "source", "Kodersdorf",
+        "service_row_id", 'kodersdorf prep_orders_services'[id],
+        "prep_order_id", 'kodersdorf prep_orders_services'[order_id],
+        "type", 'kodersdorf prep_orders_services'[type],
+        "service_id", 'kodersdorf prep_orders_services'[service_id],
+        "qty", 'kodersdorf prep_orders_services'[qty],
+        "price", 'kodersdorf prep_orders_services'[price],
+        "activity_date", 'kodersdorf prep_orders_services'[activity_date]
+    )
+RETURN
+    UNION(DeRows, PlRows, LahnsteinRows, KodersdorfRows)
+ORDER BY [source], [service_row_id]

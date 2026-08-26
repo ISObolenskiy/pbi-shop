@@ -1,0 +1,22 @@
+EVALUATE
+TOPN(
+    100,
+    CALCULATETABLE(
+        SUMMARIZECOLUMNS(
+            'bh orders_items'[Order_num],
+            'bh orders_items'[product_id],
+            FILTER(VALUES('bh orders_items'[item_type]), 'bh orders_items'[item_type] <> "from_set"),
+            FILTER(VALUES('bh order_status'[status_description]), 'bh order_status'[status_description] <> "status 8"),
+            "refund_qty", SUM('bh orders_refunds'[qty]),
+            "refund_pct", [% возвратов],
+            "refund_amount", [Возвраты],
+            "return_shipping", [Доставка возврата],
+            "return_processing_fee", [Комиссия за возврат],
+            "return_prep_qty_fee", SUM('bh orders_refunds'[return_prep_qty_fee])
+        ),
+        TREATAS({2026}, 'Календарь'[Год]),
+        TREATAS({"Май 2026"}, 'Календарь'[Месяц/Год])
+    ),
+    [refund_qty],
+    DESC
+)

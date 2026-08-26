@@ -1,0 +1,20 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'bh orders_items'[Order_num],
+        'bh orders_items'[product_id],
+        'bh product_manufacturer'[Партнёрский продукт],
+        'bh orders'[payment_date],
+        "qty", [Кол-во],
+        "revenue", [Выручка],
+        "shipping", [Shipping cost],
+        "prep_qty_fee", SUM('bh orders_items'[prep_qty_fee]),
+        "refund_qty", SUM('bh orders_refunds'[qty]),
+        "refund_sum", SUM('bh orders_refunds'[refund_sum])
+    ),
+    TREATAS(
+        { "o-1-5087812", "o-1-5110618" },
+        'bh orders_items'[Order_num]
+    )
+)
+ORDER BY 'bh orders_items'[Order_num], 'bh orders_items'[product_id]

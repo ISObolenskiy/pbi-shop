@@ -1,0 +1,16 @@
+EVALUATE
+TOPN(
+    100,
+    SUMMARIZECOLUMNS(
+        'bh orders_items'[Order_num],
+        'bh orders_items'[product_id],
+        FILTER(VALUES('bh orders_items'[item_type]), 'bh orders_items'[item_type] <> "from_set"),
+        FILTER(VALUES('bh order_status'[status_description]), 'bh order_status'[status_description] <> "status 8"),
+        FILTER(ALL('bh orders'[payment_date]), 'bh orders'[payment_date] >= DATE(2026, 5, 1) && 'bh orders'[payment_date] < DATE(2026, 6, 1)),
+        "shipping", [Shipping cost],
+        "cost_sum", SUM('bh orders_items'[Итоговая себстоимость]),
+        "prep_qty_fee", SUM('bh orders_items'[prep_qty_fee])
+    ),
+    [cost_sum],
+    DESC
+)

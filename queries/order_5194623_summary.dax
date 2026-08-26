@@ -1,0 +1,19 @@
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'bh orders_items'[Order_num],
+        'bh orders_items'[product_id],
+        'bh orders_items'[item_type],
+        "qty", [Кол-во],
+        "revenue", [Выручка],
+        "shipping", [Shipping cost],
+        "cost", [Себестоиомсть],
+        "prep_service", [Преп сервис за единицу товара],
+        "service_aquade", [Service Aquade],
+        "carton", [Затраты на картон],
+        "delivery", [Доставка]
+    ),
+    'bh orders_items'[order_id] = 5194623,
+    'bh orders_items'[item_type] <> "from_set"
+)
+ORDER BY 'bh orders_items'[product_id]

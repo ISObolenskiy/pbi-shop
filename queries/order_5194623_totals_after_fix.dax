@@ -1,0 +1,11 @@
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "revenue", [Выручка],
+        "shipping", [Shipping cost],
+        "cost", [Себестоиомсть],
+        "service_aquade", [Service Aquade],
+        "delivery", [Доставка]
+    ),
+    'bh orders_items'[order_id] = 5194623
+)

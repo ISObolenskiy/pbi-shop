@@ -1,0 +1,14 @@
+EVALUATE
+CALCULATETABLE(
+    VALUES('bh orders_items'[Order_num]),
+    FILTER(
+        ALL('Календарь'[Date]),
+        YEAR('Календарь'[Date]) = 2026
+            && 'Календарь'[Date] <= DATE(2026, 6, 17)
+    ),
+    FILTER(
+        ALL('bh product_manufacturer'[Партнёрский продукт]),
+        'bh product_manufacturer'[Партнёрский продукт] <> "Chef-Mix"
+    )
+)
+ORDER BY 'bh orders_items'[Order_num]

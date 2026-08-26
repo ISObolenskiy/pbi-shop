@@ -1,0 +1,28 @@
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "item_rows", COUNTROWS('bh orders_items'),
+        "orders", DISTINCTCOUNT('bh orders_items'[Order_num]),
+        "qty", [Кол-во],
+        "revenue", [Выручка],
+        "shipping", [Shipping cost],
+        "refund_qty_direct", SUM('bh orders_refunds'[qty]),
+        "refund_sum_direct", SUM('bh orders_refunds'[refund_sum]),
+        "return_prep_direct", SUM('bh orders_refunds'[return_prep_qty_fee]),
+        "carton", [Затраты на картон],
+        "delivery", [Доставка],
+        "vat", [НДС_],
+        "prep_qty_fee_direct", SUM('bh orders_items'[prep_qty_fee]),
+        "min_order_date", MIN('bh orders'[payment_date]),
+        "max_order_date", MAX('bh orders'[payment_date])
+    ),
+    FILTER(
+        ALL('Календарь'[Date]),
+        YEAR('Календарь'[Date]) = 2026
+            && 'Календарь'[Date] <= DATE(2026, 6, 17)
+    ),
+    FILTER(
+        ALL('bh product_manufacturer'[Партнёрский продукт]),
+        'bh product_manufacturer'[Партнёрский продукт] <> "Chef-Mix"
+    )
+)

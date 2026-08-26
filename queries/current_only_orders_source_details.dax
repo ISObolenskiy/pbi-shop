@@ -1,0 +1,19 @@
+EVALUATE
+CALCULATETABLE(
+    SELECTCOLUMNS(
+        'bh orders',
+        "id", 'bh orders'[id],
+        "order_num", 'bh orders'[order_num],
+        "payment_date", 'bh orders'[payment_date],
+        "purchase_date", 'bh orders'[purchase_date],
+        "status_id", 'bh orders'[status_id],
+        "amount_total", 'bh orders'[amount_total],
+        "shipping_cost", 'bh orders'[shipping_cost],
+        "platform_order_id", 'bh orders'[platform_order_id]
+    ),
+    TREATAS(
+        { "o-1-5087812", "o-1-5110618" },
+        'bh orders'[order_num]
+    )
+)
+ORDER BY [order_num]
